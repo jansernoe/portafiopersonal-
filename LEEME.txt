@@ -1,0 +1,58 @@
+PORTAFOLIO PERSONAL EN ASP.NET CORE MVC
+=========================================
+Autor: Janser Noé Mejía Hernández
+
+CÓMO ABRIR Y EJECUTAR EL PROYECTO
+----------------------------------
+1. Abre Visual Studio (o Visual Studio Code con la extensión C# Dev Kit).
+2. Selecciona "Abrir carpeta" y elige esta carpeta (portafiopersonal).
+   - En Visual Studio también puedes abrir directamente el archivo
+     portafiopersonal.csproj.
+3. Verifica que tengas instalado el .NET SDK 8.0 (LTS) o superior.
+   Puedes comprobarlo abriendo una terminal y escribiendo:
+       dotnet --version
+4. Ejecuta el proyecto con F5 (Visual Studio) o con el comando:
+       dotnet run
+5. Se abrirá el navegador mostrando tu portafolio. Si no se abre solo,
+   copia la URL que aparece en la terminal (algo como
+   https://localhost:xxxx) y pégala en tu navegador.
+
+ESTRUCTURA DEL PROYECTO (Patrón MVC)
+--------------------------------------
+Models/
+  - Perfil.cs              -> Datos personales del portafolio
+  - Habilidad.cs            -> Habilidades técnicas y nivel
+  - Proyecto.cs              -> Proyectos individuales
+  - PortafolioViewModel.cs   -> ViewModel que agrupa todo (tipado fuerte)
+
+Controllers/
+  - HomeController.cs        -> Arma los datos y los envía a la vista
+                                usando Model (tipado fuerte) y
+                                ViewBag/ViewData (tipado débil, para
+                                el título de página y el mensaje de
+                                bienvenida).
+
+Views/
+  - Home/Index.cshtml         -> Vista principal, renderiza con Razor
+                                toda la información del Model.
+  - Shared/_Layout.cshtml      -> Plantilla común (encabezado/pie).
+
+wwwroot/
+  - css/site.css               -> Estilos del sitio.
+  - images/                    -> Coloca aquí tus fotos/imágenes reales
+                                  (perfil.jpg, proyecto-*.jpg). Si no
+                                  agregas imágenes, el sitio funciona
+                                  igual (las imágenes rotas se ocultan
+                                  automáticamente).
+
+PARA LA ENTREGA
+-----------------
+1. Personaliza los datos en HomeController.cs (Perfil, Habilidades,
+   Proyectos) con tu información real si lo deseas.
+2. Ejecuta el proyecto y toma una captura de pantalla (PNG/JPG) del
+   portafolio funcionando correctamente en el navegador.
+3. Comprime la carpeta completa en un archivo ZIP (sin las carpetas
+   bin/, obj/ ni node_modules/) con el nombre que pide la tarea:
+       Mejia_Hernandez_Janser_Noe_TareaMVC.zip
+4. Sube ese ZIP (o el enlace a tu repositorio de GitHub) junto con la
+   captura de pantalla a la plataforma del curso.

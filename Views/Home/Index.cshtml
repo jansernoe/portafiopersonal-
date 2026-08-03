@@ -1,0 +1,74 @@
+@model PortafolioViewModel
+@{
+    /* El título de la página se recibe mediante ViewBag (tipado débil),
+       mientras que toda la información principal viaja en @Model (tipado fuerte). */
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <img class="perfil-foto" src="@Model.Perfil.FotoUrl" alt="Foto de @Model.Perfil.Nombre"
+             onerror="this.style.display='none'" />
+        <h1>@Model.Perfil.Nombre</h1>
+        <h2>@Model.Perfil.TituloProfesional</h2>
+        <p class="mensaje-bienvenida">@ViewData["MensajeBienvenida"]</p>
+        <p class="perfil-descripcion">@Model.Perfil.Descripcion</p>
+
+        <div class="perfil-contacto">
+            <a href="mailto:@Model.Perfil.Email">✉ @Model.Perfil.Email</a>
+            <a href="@Model.Perfil.GitHubUrl" target="_blank">GitHub</a>
+            <a href="@Model.Perfil.LinkedInUrl" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+</section>
+
+<section class="habilidades">
+    <h2 class="section-title">Habilidades</h2>
+    <div class="habilidades-grid">
+        @foreach (var habilidad in Model.Habilidades)
+        {
+            <div class="habilidad-card">
+                <div class="habilidad-header">
+                    <span class="habilidad-nombre">@habilidad.Nombre</span>
+                    <span class="habilidad-categoria">@habilidad.Categoria</span>
+                </div>
+                <div class="barra-progreso">
+                    <div class="barra-relleno" style="width:@habilidad.NivelPorcentaje%;"></div>
+                </div>
+                <span class="habilidad-porcentaje">@habilidad.NivelPorcentaje%</span>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="proyectos">
+    <h2 class="section-title">Proyectos</h2>
+    <div class="proyectos-grid">
+        @if (Model.Proyectos.Any())
+        {
+            @foreach (var proyecto in Model.Proyectos)
+            {
+                <div class="proyecto-card">
+                    <img src="@proyecto.ImagenUrl" alt="@proyecto.Titulo"
+                         onerror="this.style.display='none'" />
+                    <div class="proyecto-info">
+                        <h3>@proyecto.Titulo</h3>
+                        <p>@proyecto.Descripcion</p>
+                        <div class="proyecto-tecnologias">
+                            @foreach (var tec in proyecto.Tecnologias)
+                            {
+                                <span class="tag">@tec</span>
+                            }
+                        </div>
+                        <a class="proyecto-link" href="@proyecto.RepositorioUrl" target="_blank">
+                            Ver repositorio →
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Aún no hay proyectos registrados.</p>
+        }
+    </div>
+</section>
